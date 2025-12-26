@@ -1,0 +1,603 @@
+{
+  "branches": [
+    {
+      "branch_id": 32,
+      "branch_name": "Chi nhánh SVH",
+      "telegram_bot_token": "8087381718:AAGHt3T0EI71g1DjsaHUKTC4mkLjOjO2g-c",
+      "telegram_chat_id": "-4952334263",
+      "cameras": [
+        {
+          "cam_name": "SVH - Sanh Trong",
+          "url": "rtsp://icoolpm:icool111@cam-svh.icool.com.vn:51554/Streaming/channels/501",
+          "alert_rules": [
+            {
+              "error_name": "Không có nhân viên tiếp đón khách/tiễn khách",
+              "rule_type": "NO_STAFF_WITH_CUSTOMER",
+              "threshold_seconds": 4,
+              "roi_coords": [
+                [
+                  994,
+                  222
+                ],
+                [
+                  1856,
+                  300
+                ],
+                [
+                  1960,
+                  1416
+                ],
+                [
+                  50,
+                  1406
+                ],
+                [
+                  96,
+                  466
+                ],
+                [
+                  717,
+                  268
+                ],
+                [
+                  1018,
+                  842
+                ],
+                [
+                  1173,
+                  526
+                ],
+                [
+                  1013,
+                  426
+                ],
+                [
+                  973,
+                  220
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "cam_name": "SVH - P202",
+          "url": "rtsp://icoolpm:icool111@cam-svh.icool.com.vn:51554/Streaming/channels/1001",
+          "alert_rules": [
+            {
+              "error_name": "Không có nhân viên hỗ trợ khách",
+              "rule_type": "CUSTOMER_NEEDS_ASSISTANCE",
+              "threshold_seconds": 0.01,
+              "roi_coords": [
+                [
+                  1477,
+                  1424
+                ],
+                [
+                  1237,
+                  890
+                ],
+                [
+                  1309,
+                  854
+                ],
+                [
+                  1354,
+                  104
+                ],
+                [
+                  717,
+                  224
+                ],
+                [
+                  58,
+                  758
+                ],
+                [
+                  58,
+                  1430
+                ],
+                [
+                  2549,
+                  1434
+                ],
+                [
+                  2464,
+                  84
+                ],
+                [
+                  1701,
+                  136
+                ],
+                [
+                  1776,
+                  1412
+                ],
+                [
+                  1480,
+                  1420
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "cam_name": "SVH - Thu Ngan",
+          "url": "rtsp://icoolpm:icool111@cam-svh.icool.com.vn:51554/Streaming/channels/2001",
+          "alert_rules": [
+            {
+              "error_name": "Không có nhân viên tiếp đón khách/tiễn khách",
+              "rule_type": "COUNTER_MONITOR",
+              "threshold_seconds": 1,
+              "roi_coords": [
+                [
+                  874,
+                  92
+                ],
+                [
+                  189,
+                  368
+                ],
+                [
+                  48,
+                  896
+                ],
+                [
+                  378,
+                  1426
+                ],
+                [
+                  2010,
+                  1418
+                ],
+                [
+                  2533,
+                  172
+                ],
+                [
+                  869,
+                  74
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "cam_name": "SVH - Thu Ngan 2",
+          "url": "rtsp://icoolpm:icool111@cam-svh.icool.com.vn:51554/Streaming/channels/2101",
+          "alert_rules": [
+            {
+              "error_name": "Không có nhân viên tiếp đón khách/tiễn khách",
+              "rule_type": "COUNTER_MONITOR",
+              "threshold_seconds": 1,
+              "roi_coords": [
+                [
+                  874,
+                  92
+                ],
+                [
+                  189,
+                  368
+                ],
+                [
+                  48,
+                  896
+                ],
+                [
+                  378,
+                  1426
+                ],
+                [
+                  2010,
+                  1418
+                ],
+                [
+                  2533,
+                  172
+                ],
+                [
+                  869,
+                  74
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "cam_name": "SVH - WC 13",
+          "url": "rtsp://icoolpm:icool111@cam-svh.icool.com.vn:51554/Streaming/channels/1201",
+          "alert_rules": [
+            {
+              "error_name": "Không có nhân viên hỗ trợ khách",
+              "rule_type": "CUSTOMER_NEEDS_ASSISTANCE",
+              "threshold_seconds": 0.01,
+              "roi_coords": [
+                [
+                  1893,
+                  1242
+                ],
+                [
+                  1605,
+                  1240
+                ],
+                [
+                  1573,
+                  700
+                ],
+                [
+                  1701,
+                  692
+                ],
+                [
+                  1696,
+                  34
+                ],
+                [
+                  1098,
+                  30
+                ],
+                [
+                  74,
+                  614
+                ],
+                [
+                  72,
+                  1418
+                ],
+                [
+                  2530,
+                  1410
+                ],
+                [
+                  2493,
+                  34
+                ],
+                [
+                  1936,
+                  22
+                ],
+                [
+                  1914,
+                  1232
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "cam_name": "SVH - P104",
+          "url": "rtsp://icoolpm:icool111@cam-svh.icool.com.vn:51554/Streaming/channels/1601",
+          "alert_rules": [
+            {
+              "error_name": "Không có nhân viên hỗ trợ khách",
+              "rule_type": "CUSTOMER_NEEDS_ASSISTANCE",
+              "threshold_seconds": 0.01,
+              "roi_coords": [
+                [
+                  880,
+                  70
+                ],
+                [
+                  797,
+                  1396
+                ],
+                [
+                  2493,
+                  1414
+                ],
+                [
+                  2533,
+                  228
+                ],
+                [
+                  874,
+                  66
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "cam_name": "SVH - TM L2",
+          "url": "rtsp://icoolpm:icool111@cam-svh.icool.com.vn:51554/Streaming/channels/1701",
+          "alert_rules": [
+            {
+              "error_name": "Không có nhân viên đón/tiễn khách ở thang máy",
+              "rule_type": "NO_STAFF_WITH_CUSTOMER",
+              "threshold_seconds": 5,
+              "roi_coords": [
+                [
+                  544,
+                  1412
+                ],
+                [
+                  2181,
+                  1412
+                ],
+                [
+                  2536,
+                  840
+                ],
+                [
+                  2442,
+                  68
+                ],
+                [
+                  1053,
+                  62
+                ],
+                [
+                  533,
+                  1400
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "cam_name": "SVH - P303",
+          "url": "rtsp://icoolpm:icool111@cam-svh.icool.com.vn:51554/Streaming/channels/1801",
+          "alert_rules": [
+            {
+              "error_name": "Không có nhân viên hỗ trợ khách",
+              "rule_type": "CUSTOMER_NEEDS_ASSISTANCE",
+              "threshold_seconds": 0.01,
+              "roi_coords": [
+                [
+                  989,
+                  58
+                ],
+                [
+                  2477,
+                  32
+                ],
+                [
+                  2498,
+                  1336
+                ],
+                [
+                  920,
+                  1400
+                ],
+                [
+                  976,
+                  62
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "cam_name": "SVH - P204",
+          "url": "rtsp://icoolpm:icool111@cam-svh.icool.com.vn:51554/Streaming/channels/1101",
+          "alert_rules": [
+            {
+              "error_name": "Không có nhân viên hỗ trợ khách",
+              "rule_type": "CUSTOMER_NEEDS_ASSISTANCE",
+              "threshold_seconds": 0.01,
+              "roi_coords": [
+                [
+                  1176,
+                  28
+                ],
+                [
+                  1021,
+                  1398
+                ],
+                [
+                  2509,
+                  1416
+                ],
+                [
+                  2528,
+                  22
+                ],
+                [
+                  1200,
+                  20
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "cam_name": "SVH - P401",
+          "url": "rtsp://icoolpm:icool111@cam-svh.icool.com.vn:51554/Streaming/channels/1501",
+          "alert_rules": [
+            {
+              "error_name": "Không có nhân viên đón/tiễn khách ở thang máy",
+              "rule_type": "NO_STAFF_WITH_CUSTOMER",
+              "threshold_seconds": 5,
+              "roi_coords": [
+                [
+                  128,
+                  38
+                ],
+                [
+                  2362,
+                  80
+                ],
+                [
+                  2328,
+                  1392
+                ],
+                [
+                  146,
+                  1416
+                ],
+                [
+                  128,
+                  42
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "cam_name": "SVH - Bai Xe 1",
+          "url": "rtsp://icoolpm:icool111@cam-svh.icool.com.vn:51554/Streaming/channels/0201",
+          "alert_rules": [
+            {
+              "error_name": "Không có nhân viên đón/tiễn khách ở thang máy",
+              "rule_type": "COUNTER_MONITOR",
+              "threshold_seconds": 5,
+              "roi_coords": [
+                [
+                  128,
+                  38
+                ],
+                [
+                  2362,
+                  80
+                ],
+                [
+                  2328,
+                  1392
+                ],
+                [
+                  146,
+                  1416
+                ],
+                [
+                  128,
+                  42
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "cam_name": "SVH - Bai Xe 2",
+          "url": "rtsp://icoolpm:icool111@cam-svh.icool.com.vn:51554/Streaming/channels/0201",
+          "alert_rules": [
+            {
+              "error_name": "Không có nhân viên đón/tiễn khách ở thang máy",
+              "rule_type": "COUNTER_MONITOR",
+              "threshold_seconds": 5,
+              "roi_coords": [
+                [
+                  128,
+                  38
+                ],
+                [
+                  2362,
+                  80
+                ],
+                [
+                  2328,
+                  1392
+                ],
+                [
+                  146,
+                  1416
+                ],
+                [
+                  128,
+                  42
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "cam_name": "SVH - Bai Xe 3",
+          "url": "rtsp://icoolpm:icool111@cam-svh.icool.com.vn:51554/Streaming/channels/0201",
+          "alert_rules": [
+            {
+              "error_name": "Không có nhân viên đón/tiễn khách ở thang máy",
+              "rule_type": "COUNTER_MONITOR",
+              "threshold_seconds": 5,
+              "roi_coords": [
+                [
+                  128,
+                  38
+                ],
+                [
+                  2362,
+                  80
+                ],
+                [
+                  2328,
+                  1392
+                ],
+                [
+                  146,
+                  1416
+                ],
+                [
+                  128,
+                  42
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "cam_name": "SVH - Bai Xe 4",
+          "url": "rtsp://icoolpm:icool111@cam-svh.icool.com.vn:51554/Streaming/channels/0201",
+          "alert_rules": [
+            {
+              "error_name": "Không có nhân viên đón/tiễn khách ở thang máy",
+              "rule_type": "COUNTER_MONITOR",
+              "threshold_seconds": 5,
+              "roi_coords": [
+                [
+                  128,
+                  38
+                ],
+                [
+                  2362,
+                  80
+                ],
+                [
+                  2328,
+                  1392
+                ],
+                [
+                  146,
+                  1416
+                ],
+                [
+                  128,
+                  42
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "cam_name": "SVH - Bai Xe 5",
+          "url": "rtsp://icoolpm:icool111@cam-svh.icool.com.vn:51554/Streaming/channels/0201",
+          "alert_rules": [
+            {
+              "error_name": "Không có nhân viên đón/tiễn khách ở thang máy",
+              "rule_type": "COUNTER_MONITOR",
+              "threshold_seconds": 5,
+              "roi_coords": [
+                [
+                  128,
+                  38
+                ],
+                [
+                  2362,
+                  80
+                ],
+                [
+                  2328,
+                  1392
+                ],
+                [
+                  146,
+                  1416
+                ],
+                [
+                  128,
+                  42
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
