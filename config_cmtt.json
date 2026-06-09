@@ -1,0 +1,361 @@
+{
+  "branches": [
+    {
+      "branch_id": 24,
+      "branch_name": "Chi nhánh CMTT",
+      "cameras": [
+        {
+          "cam_name": "CMTT - Thu Ngan 1",
+          "url": "rtsp://icoolpm:icool111@icool129a.karaoke.com.vn:51554/Streaming/channels/401",
+          "alert_rules": [
+            {
+              "rule_type": "COUNTER_MONITOR",
+              "roi_coords": [
+                [
+                  109,
+                  1390
+                ],
+                [
+                  2498,
+                  1406
+                ],
+                [
+                  2530,
+                  980
+                ],
+                [
+                  1373,
+                  52
+                ],
+                [
+                  69,
+                  68
+                ],
+                [
+                  40,
+                  1394
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "cam_name": "CMTT - Sanh Truoc",
+          "url": "rtsp://icoolpm:icool111@icool129a.karaoke.com.vn:51554/Streaming/channels/501",
+          "alert_rules": [
+            {
+              "rule_type": "NO_STAFF_WITH_CUSTOMER",
+              "roi_coords": [
+                [
+                  770,
+                  110
+                ],
+                [
+                  29,
+                  780
+                ],
+                [
+                  18,
+                  1378
+                ],
+                [
+                  2528,
+                  1376
+                ],
+                [
+                  2482,
+                  110
+                ],
+                [
+                  786,
+                  86
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "cam_name": "CMTT - Sanh Cho",
+          "url": "rtsp://icoolpm:icool111@icool129a.karaoke.com.vn:51554/Streaming/channels/601",
+          "alert_rules": [
+            {
+              "rule_type": "COUNTER_MONITOR",
+              "roi_coords": [
+                [
+                  874,
+                  92
+                ],
+                [
+                  189,
+                  368
+                ],
+                [
+                  48,
+                  896
+                ],
+                [
+                  378,
+                  1426
+                ],
+                [
+                  2010,
+                  1418
+                ],
+                [
+                  2533,
+                  172
+                ],
+                [
+                  869,
+                  74
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "cam_name": "CMTT - Thang May L1",
+          "url": "rtsp://icoolpm:icool111@icool129a.karaoke.com.vn:51554/Streaming/channels/901",
+          "alert_rules": [
+            {
+              "rule_type": "NO_STAFF_WITH_CUSTOMER_ELEVATOR",
+              "roi_coords": [
+                [
+                  61,
+                  40
+                ],
+                [
+                  1290,
+                  26
+                ],
+                [
+                  1325,
+                  1378
+                ],
+                [
+                  26,
+                  1398
+                ],
+                [
+                  24,
+                  46
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "cam_name": "CMTT - P004",
+          "url": "rtsp://icoolpm:icool111@icool129a.karaoke.com.vn:51554/Streaming/channels/1101",
+          "alert_rules": [
+            {
+              "rule_type": "CUSTOMER_NEEDS_ASSISTANCE",
+              "roi_coords": [
+                [
+                  1021,
+                  26
+                ],
+                [
+                  2501,
+                  68
+                ],
+                [
+                  2469,
+                  1416
+                ],
+                [
+                  834,
+                  1402
+                ],
+                [
+                  970,
+                  44
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "cam_name": "CMTT - P101",
+          "url": "rtsp://icoolpm:icool111@icool129a.karaoke.com.vn:51554/Streaming/channels/1401",
+          "alert_rules": [
+            {
+              "rule_type": "CUSTOMER_NEEDS_ASSISTANCE",
+              "roi_coords": [
+                [
+                  365,
+                  78
+                ],
+                [
+                  2176,
+                  94
+                ],
+                [
+                  2221,
+                  1392
+                ],
+                [
+                  312,
+                  1380
+                ],
+                [
+                  341,
+                  66
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "cam_name": "CMTT - P103",
+          "url": "rtsp://icoolpm:icool111@icool129a.karaoke.com.vn:51554/Streaming/channels/1801",
+          "alert_rules": [
+            {
+              "rule_type": "CUSTOMER_NEEDS_ASSISTANCE",
+              "roi_coords": [
+                [
+                  597,
+                  380
+                ],
+                [
+                  2533,
+                  268
+                ],
+                [
+                  2520,
+                  1374
+                ],
+                [
+                  482,
+                  1380
+                ],
+                [
+                  602,
+                  386
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "cam_name": "CMTT - P201",
+          "url": "rtsp://icoolpm:icool111@icool129a.karaoke.com.vn:51554/Streaming/channels/1901",
+          "alert_rules": [
+            {
+              "rule_type": "CUSTOMER_NEEDS_ASSISTANCE",
+              "roi_coords": [
+                [
+                  690,
+                  240
+                ],
+                [
+                  2181,
+                  200
+                ],
+                [
+                  2165,
+                  1354
+                ],
+                [
+                  594,
+                  1356
+                ],
+                [
+                  629,
+                  228
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "cam_name": "CMTT - HLL2",
+          "url": "rtsp://icoolpm:icool111@icool129a.karaoke.com.vn:51554/Streaming/channels/2001",
+          "alert_rules": [
+            {
+              "rule_type": "CUSTOMER_NEEDS_ASSISTANCE",
+              "roi_coords": [
+                [
+                  1176,
+                  28
+                ],
+                [
+                  1021,
+                  1398
+                ],
+                [
+                  2509,
+                  1416
+                ],
+                [
+                  2528,
+                  22
+                ],
+                [
+                  1200,
+                  20
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "cam_name": "CMTT - TML3",
+          "url": "rtsp://icoolpm:icool111@icool129a.karaoke.com.vn:51554/Streaming/channels/2201",
+          "alert_rules": [
+            {
+              "rule_type": "CUSTOMER_NEEDS_ASSISTANCE",
+              "roi_coords": [
+                [
+                  389,
+                  288
+                ],
+                [
+                  1336,
+                  260
+                ],
+                [
+                  1269,
+                  1076
+                ],
+                [
+                  408,
+                  1102
+                ],
+                [
+                  346,
+                  288
+                ]
+              ]
+            },
+            {
+              "rule_type": "NO_STAFF_WITH_CUSTOMER_ELEVATOR",
+              "roi_coords": [
+                [
+                  1928,
+                  356
+                ],
+                [
+                  1029,
+                  424
+                ],
+                [
+                  1026,
+                  1342
+                ],
+                [
+                  1872,
+                  1344
+                ],
+                [
+                  1936,
+                  356
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

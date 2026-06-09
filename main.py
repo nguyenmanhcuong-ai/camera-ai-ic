@@ -7,7 +7,7 @@ from functools import partial
 import numpy as np
 import time
 import argparse
-
+import multiprocessing
 # Import từ các module đã tách
 from core.utils import load_config, save_config
 from core.stream_manager import frame_producer
@@ -61,7 +61,7 @@ def mouse_callback(event, x, y, flags, param, camera_name):
 
             if cam_config and 0 <= highlighted_rule_index < len(cam_config['alert_rules']):
                 rule_to_delete = cam_config['alert_rules'][highlighted_rule_index]
-                rule_name = rule_to_delete.get('error_name') or f"Rule chua dat ten {highlighted_rule_index + 1}"
+                rule_name = rule_to_delete.get('rule_type') or f"Rule index {highlighted_rule_index + 1}"
                 
                 # Xóa toàn bộ rule
                 cam_config['alert_rules'].pop(highlighted_rule_index)
@@ -158,7 +158,33 @@ def select_branch(config_data):
         except (KeyboardInterrupt, EOFError):
             return None
 
+def select_camera(cameras_list):
+    """Chọn camera từ danh sách camera của chi nhánh"""
+    if not cameras_list:
+        print("⚠️ LỖI: Không có camera nào trong chi nhánh.")
+        return None
+    
+    print("\n" + "="*40)
+    print(" CHỌN CAMERA ĐỂ VẼ ROI ".center(40, ' '))
+    print("="*40)
+    for i, cam in enumerate(cameras_list):
+        cam_name = cam.get('cam_name', f'Camera không tên {i+1}')
+        print(f"  [{i+1}] {cam_name}")
+    print("="*40)
+    
+    while True:
+        try:
+            choice = input(f"➡️ Nhập lựa chọn của bạn (1-{len(cameras_list)}): ")
+            choice_index = int(choice) - 1
+            if 0 <= choice_index < len(cameras_list):
+                return choice_index, cameras_list[choice_index]
+        except (ValueError, IndexError):
+            print("❌ Lỗi: Vui lòng nhập một số hợp lệ.")
+        except (KeyboardInterrupt, EOFError):
+            return None, None
+
 if __name__ == "__main__":
+    multiprocessing.freeze_support()
     parser = argparse.ArgumentParser(description="Chạy ứng dụng giám sát camera AI.")
     parser.add_argument('--headless', action='store_true', help="Chạy ở chế độ không giao diện.")
     args = parser.parse_args()
@@ -170,29 +196,88 @@ if __name__ == "__main__":
     config = load_config(APP_CONFIG_FILE)
     if not config: exit()
     
-    selected_branch_config = select_branch(config)
-    if not selected_branch_config: exit()
+    # Ở chế độ headless: tự động chạy tất cả chi nhánh
+    # Ở chế độ GUI: chọn chi nhánh để vẽ ROI
+    if is_headless:
+        # Lấy tất cả camera từ tất cả chi nhánh
+        all_cameras_config = []
+        branches = config.get('branches', [])
+        if not branches:
+            print("⚠️ LỖI: Không tìm thấy chi nhánh nào trong file config.")
+            exit()
+        
+        for branch in branches:
+            branch_cameras = branch.get('cameras', [])
+            all_cameras_config.extend(branch_cameras)
+            print(f"✅ INFO: Đã load {len(branch_cameras)} camera từ chi nhánh '{branch.get('branch_name', 'Không tên')}'")
+        
+        if not all_cameras_config:
+            print(f"⚠️ LỖI: Không có camera nào trong tất cả chi nhánh.")
+            exit()
+        
+        print(f"✅ INFO: Tổng cộng {len(all_cameras_config)} camera từ {len(branches)} chi nhánh sẽ được giám sát.")
+        selected_camera_config = None
+        selected_camera_index = None
+    else:
+        # Chế độ GUI: chọn chi nhánh và camera
+        selected_branch_config = select_branch(config)
+        if not selected_branch_config: exit()
 
-    all_cameras_config = selected_branch_config.get('cameras', [])
-    if not all_cameras_config:
-        print(f"⚠️ LỖI: Chi nhánh không có camera nào.")
-        exit()
+        all_cameras_config = selected_branch_config.get('cameras', [])
+        if not all_cameras_config:
+            print(f"⚠️ LỖI: Chi nhánh không có camera nào.")
+            exit()
 
-    roi_drawing_points = {cam['cam_name']: [] for cam in all_cameras_config}
-    latest_frames = {cam['cam_name']: None for cam in all_cameras_config}
+        # Chọn camera để vẽ ROI
+        cam_index, cam_config = select_camera(all_cameras_config)
+        if cam_config is None:
+            exit()
+        selected_camera_index = cam_index
+        selected_camera_config = cam_config
+        print(f"✅ INFO: Đã chọn camera '{selected_camera_config['cam_name']}' để vẽ ROI.")
+        print("💡 HƯỚNG DẪN:")
+        print("   - Click chuột trái để thêm điểm ROI")
+        print("   - Click chuột phải để xóa điểm cuối")
+        print("   - Nhấn 'c' để lưu ROI")
+        print("   - Nhấn 'r' để hủy ROI đang vẽ")
+        print("   - Nhấn 'n' để chuyển sang camera tiếp theo")
+        print("   - Nhấn 'p' để chuyển sang camera trước đó")
+        print("   - Nhấn 'x' để vào chế độ xóa ROI")
+        print("   - Nhấn 'q' để thoát")
+
+    # Khởi tạo biến trạng thái
+    if not is_headless and selected_camera_config:
+        roi_drawing_points = {selected_camera_config['cam_name']: []}
+        latest_frames = {selected_camera_config['cam_name']: None}
+        active_cameras = [selected_camera_config]
+    else:
+        roi_drawing_points = {cam['cam_name']: [] for cam in all_cameras_config}
+        latest_frames = {cam['cam_name']: None for cam in all_cameras_config}
+        active_cameras = all_cameras_config
     
-    frame_queue = queue.Queue(maxsize=len(all_cameras_config) * 2)
+    frame_queue = queue.Queue(maxsize=len(active_cameras) * 2)
     display_queue = queue.Queue()
     running_event = threading.Event()
     running_event.set()
     threads = []
     
-    print(f"INFO: Khởi tạo {len(all_cameras_config)} camera...")
-    for cam_info in all_cameras_config:
-        # 🚨 THAY ĐỔI: Thêm tham số is_headless vào args của frame_producer
+    # Hàm để khởi tạo camera
+    def start_camera(cam_info):
         producer = threading.Thread(target=frame_producer, args=(cam_info['cam_name'], cam_info['url'], frame_queue, running_event, is_headless), daemon=True)
-        threads.append(producer)
         producer.start()
+        return producer
+    
+    # Hàm để dừng camera
+    def stop_camera(producer):
+        # Thread sẽ tự dừng khi running_event.clear(), nhưng ta có thể đợi nó
+        pass
+    
+    print(f"INFO: Khởi tạo {len(active_cameras)} camera...")
+    camera_threads = {}
+    for cam_info in active_cameras:
+        producer = start_camera(cam_info)
+        camera_threads[cam_info['cam_name']] = producer
+        threads.append(producer)
 
     consumer = threading.Thread(target=ai_consumer, args=(config, frame_queue, display_queue, running_event, is_headless), daemon=True)
     threads.append(consumer)
@@ -203,6 +288,52 @@ if __name__ == "__main__":
     
     try:
         if not is_headless:
+            # Sử dụng dictionary để lưu state có thể thay đổi
+            camera_state = {
+                'selected_index': selected_camera_index,
+                'selected_config': selected_camera_config,
+                'active_cameras': active_cameras,
+                'current_view_mode': current_view_mode
+            }
+            
+            # Hàm để chuyển camera
+            def switch_camera(direction):
+                global deletion_mode_camera, focused_camera_name, active_camera_name
+                
+                if camera_state['selected_index'] is None:
+                    return
+                
+                # Chọn camera mới
+                if direction == 'next':
+                    camera_state['selected_index'] = (camera_state['selected_index'] + 1) % len(all_cameras_config)
+                else:  # previous
+                    camera_state['selected_index'] = (camera_state['selected_index'] - 1) % len(all_cameras_config)
+                
+                camera_state['selected_config'] = all_cameras_config[camera_state['selected_index']]
+                new_cam_name = camera_state['selected_config']['cam_name']
+                
+                print(f"🔄 INFO: Chuyển sang camera '{new_cam_name}' ({camera_state['selected_index'] + 1}/{len(all_cameras_config)})")
+                
+                # Khởi tạo lại camera mới nếu chưa có
+                if new_cam_name not in camera_threads:
+                    producer = start_camera(camera_state['selected_config'])
+                    camera_threads[new_cam_name] = producer
+                    threads.append(producer)
+                    time.sleep(1)  # Đợi camera khởi động
+                
+                # Cập nhật biến trạng thái
+                if new_cam_name not in roi_drawing_points:
+                    roi_drawing_points[new_cam_name] = []
+                if new_cam_name not in latest_frames:
+                    latest_frames[new_cam_name] = None
+                
+                camera_state['active_cameras'] = [camera_state['selected_config']]
+                active_camera_name = new_cam_name
+                focused_camera_name = None
+                deletion_mode_camera = None
+                camera_state['current_view_mode'] = None
+                cv2.destroyAllWindows()
+            
             while True:
                 while not display_queue.empty():
                     try:
@@ -214,21 +345,30 @@ if __name__ == "__main__":
                     except queue.Empty:
                         break
 
-                new_view_mode = 'focus' if focused_camera_name else 'grid'
+                # Chỉ hiển thị camera được chọn
+                if camera_state['selected_config'] is None:
+                    break
                 
-                if new_view_mode != current_view_mode:
+                current_cam_name = camera_state['selected_config']['cam_name']
+                new_view_mode = 'focus' if focused_camera_name else 'single'
+                
+                # Xác định camera nào sẽ hiển thị
+                cam_name_to_display = focused_camera_name if focused_camera_name else current_cam_name
+                is_focus = (cam_name_to_display == focused_camera_name)
+                
+                # Tạo tên cửa sổ nhất quán
+                if is_focus:
+                    win_name = f"CAM: {cam_name_to_display} [FOCUS]"
+                else:
+                    win_name = f"CAM: {cam_name_to_display} ({camera_state['selected_index'] + 1}/{len(all_cameras_config)})"
+                
+                # Chỉ tạo cửa sổ mới nếu view mode thay đổi
+                if new_view_mode != camera_state['current_view_mode']:
                     cv2.destroyAllWindows()
-                    if new_view_mode == 'grid':
-                        for cam_info in all_cameras_config:
-                            win_name = f"CAM: {cam_info['cam_name']}"
-                            cv2.namedWindow(win_name, cv2.WINDOW_AUTOSIZE)
-                            cv2.setMouseCallback(win_name, partial(mouse_callback, camera_name=cam_info['cam_name']))
-                    elif new_view_mode == 'focus':
-                        win_name = f"CAM: {focused_camera_name} [FOCUS]"
-                        cv2.namedWindow(win_name, cv2.WINDOW_AUTOSIZE)
-                        cv2.setMouseCallback(win_name, partial(mouse_callback, camera_name=focused_camera_name))
-                    current_view_mode = new_view_mode
-
+                    cv2.namedWindow(win_name, cv2.WINDOW_AUTOSIZE)
+                    cv2.setMouseCallback(win_name, partial(mouse_callback, camera_name=cam_name_to_display))
+                    camera_state['current_view_mode'] = new_view_mode
+                
                 # Xử lý logic tô sáng ROI trong chế độ xóa
                 highlighted_rule_index = -1
                 if deletion_mode_camera and deletion_mode_camera in mouse_pos:
@@ -247,28 +387,28 @@ if __name__ == "__main__":
                                 if cv2.pointPolygonTest(scaled_poly, (mx, my), False) >= 0:
                                     highlighted_rule_index = i
                                     break
-                # Vòng lặp hiển thị chính
-                cams_to_show = all_cameras_config if current_view_mode == 'grid' else [next(c for c in all_cameras_config if c['cam_name'] == focused_camera_name)]
-                for cam_info in cams_to_show:
-                    cam_name = cam_info['cam_name']
-                    is_focus = (cam_name == focused_camera_name)
-                    win_name = f"CAM: {cam_name}" + (" [FOCUS]" if is_focus else "")
-                    disp_dims = (FOCUSED_DISPLAY_WIDTH, FOCUSED_DISPLAY_HEIGHT) if is_focus else (DISPLAY_WIDTH, DISPLAY_HEIGHT)
+                
+                # Xác định kích thước hiển thị
+                disp_dims = (FOCUSED_DISPLAY_WIDTH, FOCUSED_DISPLAY_HEIGHT) if is_focus else (DISPLAY_WIDTH, DISPLAY_HEIGHT)
 
-                    display_frame = latest_frames.get(cam_name)
-                    if display_frame is None:
-                        display_frame = np.zeros((disp_dims[1], disp_dims[0], 3), dtype="uint8")
-                        cv2.putText(display_frame, "Dang ket noi...", (20, disp_dims[1]//2), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (0,0,255), 2)
-                    else:
-                        display_frame = cv2.resize(display_frame, disp_dims)
-                        display_frame = draw_existing_rois(display_frame, cam_name, disp_dims)
-                        display_frame = draw_current_roi_in_progress(display_frame, cam_name)
+                display_frame = latest_frames.get(cam_name_to_display)
+                if display_frame is None:
+                    display_frame = np.zeros((disp_dims[1], disp_dims[0], 3), dtype="uint8")
+                    cv2.putText(display_frame, "Dang ket noi...", (20, disp_dims[1]//2), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (0,0,255), 2)
+                else:
+                    display_frame = cv2.resize(display_frame, disp_dims)
+                    display_frame = draw_existing_rois(display_frame, cam_name_to_display, disp_dims)
+                    display_frame = draw_current_roi_in_progress(display_frame, cam_name_to_display)
 
-                        if deletion_mode_camera == cam_name:
-                            cv2.putText(display_frame, "CHE DO XOA: Di chuot va CLICK de xoa ROI. Nhan ESC de thoat.",
-                                        (10, 30), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (0, 0, 255), 2)
+                    if deletion_mode_camera == cam_name_to_display:
+                        cv2.putText(display_frame, "CHE DO XOA: Di chuot va CLICK de xoa ROI. Nhan ESC de thoat.",
+                                    (10, 30), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (0, 0, 255), 2)
+                    
+                    # Hiển thị hướng dẫn
+                    help_text = f"Camera {camera_state['selected_index'] + 1}/{len(all_cameras_config)} | 'n': Next | 'p': Prev | 'c': Save | 'r': Reset | 'x': Delete | 'q': Quit"
+                    cv2.putText(display_frame, help_text, (10, disp_dims[1] - 20), cv2.FONT_HERSHEY_SIMPLEX, 0.5, (255, 255, 255), 1)
 
-                    cv2.imshow(win_name, display_frame)
+                cv2.imshow(win_name, display_frame)
 
                 key = cv2.waitKey(50) & 0xFF
                 if key == ord('q'): break
@@ -276,6 +416,12 @@ if __name__ == "__main__":
                     if deletion_mode_camera:
                         print("INFO: Đã thoát chế độ xóa.")
                         deletion_mode_camera = None
+                
+                elif key == ord('n'): # Camera tiếp theo
+                    switch_camera('next')
+                
+                elif key == ord('p'): # Camera trước đó
+                    switch_camera('previous')
                 
                 elif key == ord('c'): # Lưu ROI
                     if active_camera_name and roi_drawing_points.get(active_camera_name) and len(roi_drawing_points[active_camera_name]) >= 3:
@@ -286,7 +432,7 @@ if __name__ == "__main__":
                             disp_w, disp_h = (FOCUSED_DISPLAY_WIDTH, FOCUSED_DISPLAY_HEIGHT) if focused_camera_name == active_camera_name else (DISPLAY_WIDTH, DISPLAY_HEIGHT)
                             scale_x, scale_y = frame_w / disp_w, frame_h / disp_h
                             scaled_points = [[int(p[0] * scale_x), int(p[1] * scale_y)] for p in points_to_save]
-                            new_rule = {"error_name": None, "rule_type": None, "threshold_seconds": None, "roi_coords": scaled_points}
+                            new_rule = {"rule_type": None, "roi_coords": scaled_points}
                             cam_config.setdefault('alert_rules', []).append(new_rule)
                             if save_config(APP_CONFIG_FILE, config):
                                 print(f"✅ INFO: Đã thêm ROI mới cho '{active_camera_name}'. Vui lòng sửa file config.")

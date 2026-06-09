@@ -1,0 +1,1410 @@
+{
+  "branches": [
+    {
+      "branch_id": 32,
+      "branch_name": "Chi nhánh SVH",
+      "cameras": [
+        {
+          "cam_name": "SVH - Sanh Trong",
+          "url": "rtsp://icoolpm:icool111@cam-svh.icool.com.vn:51554/Streaming/channels/401",
+          "alert_rules": [
+            {
+              "rule_type": "NO_STAFF_WITH_CUSTOMER",
+              "roi_coords": [
+                [
+                  336,
+                  70
+                ],
+                [
+                  2333,
+                  92
+                ],
+                [
+                  2042,
+                  1378
+                ],
+                [
+                  306,
+                  1320
+                ],
+                [
+                  314,
+                  98
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "cam_name": "SVH - Thu Ngan 1",
+          "url": "rtsp://icoolpm:icool111@cam-svh.icool.com.vn:51554/Streaming/channels/601",
+          "alert_rules": [
+            {
+              "rule_type": "COUNTER_MONITOR",
+              "roi_coords": [
+                [
+                  1194,
+                  230
+                ],
+                [
+                  365,
+                  744
+                ],
+                [
+                  1098,
+                  1424
+                ],
+                [
+                  2312,
+                  1386
+                ],
+                [
+                  2509,
+                  502
+                ],
+                [
+                  1264,
+                  190
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "cam_name": "SVH - TM Tret",
+          "url": "rtsp://icoolpm:icool111@cam-svh.icool.com.vn:51554/Streaming/channels/801",
+          "alert_rules": [
+            {
+              "rule_type": "NO_STAFF_WITH_CUSTOMER_ELEVATOR",
+              "roi_coords": [
+                [
+                  114,
+                  160
+                ],
+                [
+                  114,
+                  1404
+                ],
+                [
+                  1408,
+                  1396
+                ],
+                [
+                  1357,
+                  46
+                ],
+                [
+                  128,
+                  92
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "cam_name": "SVH - TM Lau 1",
+          "url": "rtsp://icoolpm:icool111@cam-svh.icool.com.vn:51554/Streaming/channels/1301",
+          "alert_rules": [
+            {
+              "rule_type": "NO_STAFF_WITH_CUSTOMER_ELEVATOR",
+              "roi_coords": [
+                [
+                  362,
+                  50
+                ],
+                [
+                  2365,
+                  84
+                ],
+                [
+                  2416,
+                  1364
+                ],
+                [
+                  221,
+                  1416
+                ],
+                [
+                  194,
+                  46
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "cam_name": "SVH - P102",
+          "url": "rtsp://icoolpm:icool111@cam-svh.icool.com.vn:51554/Streaming/channels/1401",
+          "alert_rules": [
+            {
+              "rule_type": "CUSTOMER_NEEDS_ASSISTANCE",
+              "roi_coords": [
+                [
+                  773,
+                  18
+                ],
+                [
+                  344,
+                  1398
+                ],
+                [
+                  2240,
+                  1408
+                ],
+                [
+                  2216,
+                  34
+                ],
+                [
+                  794,
+                  14
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "cam_name": "SVH - P104",
+          "url": "rtsp://icoolpm:icool111@cam-svh.icool.com.vn:51554/Streaming/channels/1501",
+          "alert_rules": [
+            {
+              "rule_type": "CUSTOMER_NEEDS_ASSISTANCE",
+              "roi_coords": [
+                [
+                  520,
+                  26
+                ],
+                [
+                  317,
+                  1418
+                ],
+                [
+                  2424,
+                  1414
+                ],
+                [
+                  2370,
+                  72
+                ],
+                [
+                  538,
+                  18
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "cam_name": "SVH - TM Lau 2",
+          "url": "rtsp://icoolpm:icool111@cam-svh.icool.com.vn:51554/Streaming/channels/1601",
+          "alert_rules": [
+            {
+              "rule_type": "NO_STAFF_WITH_CUSTOMER_ELEVATOR",
+              "roi_coords": [
+                [
+                  544,
+                  1412
+                ],
+                [
+                  2181,
+                  1412
+                ],
+                [
+                  2536,
+                  840
+                ],
+                [
+                  2442,
+                  68
+                ],
+                [
+                  1053,
+                  62
+                ],
+                [
+                  533,
+                  1400
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "cam_name": "SVH - P202",
+          "url": "rtsp://icoolpm:icool111@cam-svh.icool.com.vn:51554/Streaming/channels/1701",
+          "alert_rules": [
+            {
+              "rule_type": "CUSTOMER_NEEDS_ASSISTANCE",
+              "roi_coords": [
+                [
+                  450,
+                  120
+                ],
+                [
+                  392,
+                  1414
+                ],
+                [
+                  2120,
+                  1400
+                ],
+                [
+                  1824,
+                  40
+                ],
+                [
+                  477,
+                  104
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "cam_name": "SVH - TM Lau 3",
+          "url": "rtsp://icoolpm:icool111@cam-svh.icool.com.vn:51554/Streaming/channels/1901",
+          "alert_rules": [
+            {
+              "rule_type": "NO_STAFF_WITH_CUSTOMER_ELEVATOR",
+              "roi_coords": [
+                [
+                  581,
+                  50
+                ],
+                [
+                  93,
+                  1402
+                ],
+                [
+                  2368,
+                  1406
+                ],
+                [
+                  2274,
+                  72
+                ],
+                [
+                  576,
+                  20
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "cam_name": "SVH - TM Lau 4",
+          "url": "rtsp://icoolpm:icool111@cam-svh.icool.com.vn:51554/Streaming/channels/2201",
+          "alert_rules": [
+            {
+              "rule_type": "NO_STAFF_WITH_CUSTOMER_ELEVATOR",
+              "roi_coords": [
+                [
+                  224,
+                  38
+                ],
+                [
+                  309,
+                  1424
+                ],
+                [
+                  2157,
+                  1436
+                ],
+                [
+                  2141,
+                  26
+                ],
+                [
+                  232,
+                  24
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "branch_id": 7,
+      "branch_name": "Chi nhánh DBT",
+      "cameras": [
+        {
+          "cam_name": "DBT - Sanh Tret",
+          "url": "rtsp://icoolpm:icool111@cam-dbt.icool.com.vn:51554/Streaming/channels/301",
+          "alert_rules": [
+            {
+              "rule_type": "NO_STAFF_WITH_CUSTOMER",
+              "roi_coords": [
+                [
+                  1042,
+                  598
+                ],
+                [
+                  480,
+                  1426
+                ],
+                [
+                  2088,
+                  1432
+                ],
+                [
+                  2112,
+                  670
+                ],
+                [
+                  1048,
+                  588
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "cam_name": "DBT - TM Lau 1",
+          "url": "rtsp://icoolpm:icool111@cam-dbt.icool.com.vn:51554/Streaming/channels/801",
+          "alert_rules": [
+            {
+              "rule_type": "NO_STAFF_WITH_CUSTOMER_ELEVATOR",
+              "roi_coords": [
+                [
+                  284,
+                  150
+                ],
+                [
+                  670,
+                  1014
+                ],
+                [
+                  1196,
+                  480
+                ],
+                [
+                  844,
+                  13
+                ],
+                [
+                  286,
+                  139
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "cam_name": "DBT - TM Lau 2",
+          "url": "rtsp://icoolpm:icool111@cam-dbt.icool.com.vn:51554/Streaming/channels/1101",
+          "alert_rules": [
+            {
+              "rule_type": "NO_STAFF_WITH_CUSTOMER_ELEVATOR",
+              "roi_coords": [
+                [
+                  196,
+                  172
+                ],
+                [
+                  648,
+                  1071
+                ],
+                [
+                  1102,
+                  531
+                ],
+                [
+                  724,
+                  21
+                ],
+                [
+                  200,
+                  156
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "cam_name": "DBT - P201 202 203",
+          "url": "rtsp://icoolpm:icool111@cam-dbt.icool.com.vn:51554/Streaming/channels/1201",
+          "alert_rules": [
+            {
+              "rule_type": "CUSTOMER_NEEDS_ASSISTANCE",
+              "roi_coords": [
+                [
+                  362,
+                  246
+                ],
+                [
+                  872,
+                  193
+                ],
+                [
+                  1236,
+                  1024
+                ],
+                [
+                  426,
+                  1074
+                ],
+                [
+                  332,
+                  277
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "cam_name": "DBT - TM Lau 3",
+          "url": "rtsp://icoolpm:icool111@cam-dbt.icool.com.vn:51554/Streaming/channels/1501",
+          "alert_rules": [
+            {
+              "rule_type": "NO_STAFF_WITH_CUSTOMER_ELEVATOR",
+              "roi_coords": [
+                [
+                  984,
+                  54
+                ],
+                [
+                  1258,
+                  1434
+                ],
+                [
+                  2472,
+                  1430
+                ],
+                [
+                  2416,
+                  42
+                ],
+                [
+                  997,
+                  46
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "branch_id": 24,
+      "branch_name": "Chi nhánh PXL",
+      "cameras": [
+        {
+          "cam_name": "PXL - Sanh Quay 1",
+          "url": "rtsp://icoolpm:ico0l111@cam-pxl.icool.com.vn:51554/Streaming/channels/401",
+          "alert_rules": [
+            {
+              "rule_type": "NO_STAFF_WITH_CUSTOMER",
+              "roi_coords": [
+                [
+                  928,
+                  254
+                ],
+                [
+                  2320,
+                  406
+                ],
+                [
+                  2498,
+                  1400
+                ],
+                [
+                  845,
+                  1422
+                ],
+                [
+                  944,
+                  276
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "cam_name": "PXL - P101",
+          "url": "rtsp://icoolpm:ico0l111@cam-pxl.icool.com.vn:51554/Streaming/channels/801",
+          "alert_rules": [
+            {
+              "rule_type": "CUSTOMER_NEEDS_ASSISTANCE",
+              "roi_coords": [
+                [
+                  1477,
+                  1424
+                ],
+                [
+                  1237,
+                  890
+                ],
+                [
+                  1309,
+                  854
+                ],
+                [
+                  1354,
+                  104
+                ],
+                [
+                  717,
+                  224
+                ],
+                [
+                  58,
+                  758
+                ],
+                [
+                  58,
+                  1430
+                ],
+                [
+                  2549,
+                  1434
+                ],
+                [
+                  2464,
+                  84
+                ],
+                [
+                  1701,
+                  136
+                ],
+                [
+                  1776,
+                  1412
+                ],
+                [
+                  1480,
+                  1420
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "cam_name": "PXL - P104",
+          "url": "rtsp://icoolpm:ico0l111@cam-pxl.icool.com.vn:51554/Streaming/channels/1101",
+          "alert_rules": [
+            {
+              "rule_type": "CUSTOMER_NEEDS_ASSISTANCE",
+              "roi_coords": [
+                [
+                  197,
+                  164
+                ],
+                [
+                  205,
+                  1392
+                ],
+                [
+                  2205,
+                  1422
+                ],
+                [
+                  2138,
+                  148
+                ],
+                [
+                  208,
+                  162
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "cam_name": "PXL - P201",
+          "url": "rtsp://icoolpm:ico0l111@cam-pxl.icool.com.vn:51554/Streaming/channels/1301",
+          "alert_rules": [
+            {
+              "rule_type": "CUSTOMER_NEEDS_ASSISTANCE",
+              "roi_coords": [
+                [
+                  452,
+                  180
+                ],
+                [
+                  1914,
+                  223
+                ],
+                [
+                  1888,
+                  1066
+                ],
+                [
+                  84,
+                  1050
+                ],
+                [
+                  44,
+                  435
+                ],
+                [
+                  452,
+                  198
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "cam_name": "PXL - P207",
+          "url": "rtsp://icoolpm:ico0l111@cam-pxl.icool.com.vn:51554/Streaming/channels/1801",
+          "alert_rules": [
+            {
+              "rule_type": "CUSTOMER_NEEDS_ASSISTANCE",
+              "roi_coords": [
+                [
+                  469,
+                  182
+                ],
+                [
+                  2514,
+                  160
+                ],
+                [
+                  2546,
+                  1402
+                ],
+                [
+                  341,
+                  1412
+                ],
+                [
+                  440,
+                  198
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "branch_id": 12,
+      "branch_name": "Chi nhánh MDC",
+      "cameras": [
+        {
+          "cam_name": "MDC - Thu Ngan 1",
+          "url": "rtsp://icool:ico0l126@cam-mdc.icool.com.vn:51554/Streaming/Channels/501",
+          "alert_rules": [
+            {
+              "rule_type": "COUNTER_MONITOR",
+              "roi_coords": [
+                [
+                  1512,
+                  130
+                ],
+                [
+                  141,
+                  676
+                ],
+                [
+                  466,
+                  1412
+                ],
+                [
+                  2474,
+                  1402
+                ],
+                [
+                  2517,
+                  160
+                ],
+                [
+                  1538,
+                  122
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "cam_name": "MDC - P002",
+          "url": "rtsp://icool:ico0l126@cam-mdc.icool.com.vn:51554/Streaming/Channels/801",
+          "alert_rules": [
+            {
+              "rule_type": "CUSTOMER_NEEDS_ASSISTANCE",
+              "roi_coords": [
+                [
+                  282,
+                  184
+                ],
+                [
+                  1821,
+                  192
+                ],
+                [
+                  2490,
+                  1420
+                ],
+                [
+                  170,
+                  1410
+                ],
+                [
+                  258,
+                  212
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "cam_name": "MDC - P003",
+          "url": "rtsp://icool:ico0l126@cam-mdc.icool.com.vn:51554/Streaming/Channels/901",
+          "alert_rules": [
+            {
+              "rule_type": "CUSTOMER_NEEDS_ASSISTANCE",
+              "roi_coords": [
+                [
+                  813,
+                  76
+                ],
+                [
+                  1010,
+                  1428
+                ],
+                [
+                  2442,
+                  1404
+                ],
+                [
+                  2117,
+                  64
+                ],
+                [
+                  840,
+                  70
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "cam_name": "MDC - P005",
+          "url": "rtsp://icool:ico0l126@cam-mdc.icool.com.vn:51554/Streaming/Channels/1101",
+          "alert_rules": [
+            {
+              "rule_type": "CUSTOMER_NEEDS_ASSISTANCE",
+              "roi_coords": [
+                [
+                  594,
+                  80
+                ],
+                [
+                  1920,
+                  136
+                ],
+                [
+                  1976,
+                  1414
+                ],
+                [
+                  514,
+                  1408
+                ],
+                [
+                  573,
+                  106
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "cam_name": "MDC - P101",
+          "url": "rtsp://icool:ico0l126@cam-mdc.icool.com.vn:51554/Streaming/Channels/1301",
+          "alert_rules": [
+            {
+              "rule_type": "CUSTOMER_NEEDS_ASSISTANCE",
+              "roi_coords": [
+                [
+                  733,
+                  224
+                ],
+                [
+                  746,
+                  1398
+                ],
+                [
+                  2173,
+                  1394
+                ],
+                [
+                  2005,
+                  130
+                ],
+                [
+                  730,
+                  124
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "cam_name": "MDC - P103",
+          "url": "rtsp://icool:ico0l126@cam-mdc.icool.com.vn:51554/Streaming/Channels/1501",
+          "alert_rules": [
+            {
+              "rule_type": "CUSTOMER_NEEDS_ASSISTANCE",
+              "roi_coords": [
+                [
+                  730,
+                  68
+                ],
+                [
+                  685,
+                  1388
+                ],
+                [
+                  1930,
+                  1386
+                ],
+                [
+                  1885,
+                  140
+                ],
+                [
+                  720,
+                  60
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "cam_name": "MDC - P104 105",
+          "url": "rtsp://icool:ico0l126@cam-mdc.icool.com.vn:51554/Streaming/Channels/1601",
+          "alert_rules": [
+            {
+              "rule_type": "CUSTOMER_NEEDS_ASSISTANCE",
+              "roi_coords": [
+                [
+                  1128,
+                  48
+                ],
+                [
+                  26,
+                  776
+                ],
+                [
+                  69,
+                  1352
+                ],
+                [
+                  1968,
+                  1388
+                ],
+                [
+                  2066,
+                  140
+                ],
+                [
+                  1170,
+                  38
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "cam_name": "MDC - P106 107",
+          "url": "rtsp://icool:ico0l126@cam-mdc.icool.com.vn:51554/Streaming/Channels/1701",
+          "alert_rules": [
+            {
+              "rule_type": "CUSTOMER_NEEDS_ASSISTANCE",
+              "roi_coords": [
+                [
+                  728,
+                  142
+                ],
+                [
+                  1018,
+                  1406
+                ],
+                [
+                  2424,
+                  1382
+                ],
+                [
+                  1808,
+                  34
+                ],
+                [
+                  776,
+                  116
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "cam_name": "MDC - P201",
+          "url": "rtsp://icool:ico0l126@cam-mdc.icool.com.vn:51554/Streaming/Channels/1801",
+          "alert_rules": [
+            {
+              "rule_type": "CUSTOMER_NEEDS_ASSISTANCE",
+              "roi_coords": [
+                [
+                  309,
+                  150
+                ],
+                [
+                  1522,
+                  182
+                ],
+                [
+                  1464,
+                  1350
+                ],
+                [
+                  277,
+                  1322
+                ],
+                [
+                  301,
+                  172
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "branch_id": 14,
+      "branch_name": "Chi nhánh CMTT",
+      "cameras": [
+        {
+          "cam_name": "CMTT - Thu Ngan 1",
+          "url": "rtsp://icoolpm:icool111@icool129a.karaoke.com.vn:51554/Streaming/channels/501",
+          "alert_rules": [
+            {
+              "rule_type": "COUNTER_MONITOR",
+              "roi_coords": [
+                [
+                  40,
+                  88
+                ],
+                [
+                  69,
+                  1420
+                ],
+                [
+                  2482,
+                  1418
+                ],
+                [
+                  2456,
+                  1114
+                ],
+                [
+                  1050,
+                  40
+                ],
+                [
+                  45,
+                  76
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "cam_name": "CMTT - Sanh 2",
+          "url": "rtsp://icoolpm:icool111@icool129a.karaoke.com.vn:51554/Streaming/channels/601",
+          "alert_rules": [
+            {
+              "rule_type": "NO_STAFF_WITH_CUSTOMER",
+              "roi_coords": [
+                [
+                  1152,
+                  492
+                ],
+                [
+                  616,
+                  1420
+                ],
+                [
+                  2306,
+                  1426
+                ],
+                [
+                  2394,
+                  532
+                ],
+                [
+                  1194,
+                  444
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "cam_name": "CMTT - TM 001",
+          "url": "rtsp://icoolpm:icool111@icool129a.karaoke.com.vn:51554/Streaming/channels/901",
+          "alert_rules": [
+            {
+              "rule_type": "NO_STAFF_WITH_CUSTOMER_ELEVATOR",
+              "roi_coords": [
+                [
+                  34,
+                  124
+                ],
+                [
+                  1072,
+                  140
+                ],
+                [
+                  1224,
+                  1368
+                ],
+                [
+                  56,
+                  1422
+                ],
+                [
+                  16,
+                  142
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "cam_name": "MDC - P004",
+          "url": "rtsp://icoolpm:icool111@icool129a.karaoke.com.vn:51554/Streaming/channels/1301",
+          "alert_rules": [
+            {
+              "rule_type": "CUSTOMER_NEEDS_ASSISTANCE",
+              "roi_coords": [
+                [
+                  1376,
+                  36
+                ],
+                [
+                  1301,
+                  1330
+                ],
+                [
+                  2501,
+                  1422
+                ],
+                [
+                  2450,
+                  58
+                ],
+                [
+                  1384,
+                  52
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "cam_name": "CMTT - P101",
+          "url": "rtsp://icoolpm:icool111@icool129a.karaoke.com.vn:51554/Streaming/channels/1501",
+          "alert_rules": [
+            {
+              "rule_type": "CUSTOMER_NEEDS_ASSISTANCE",
+              "roi_coords": [
+                [
+                  744,
+                  194
+                ],
+                [
+                  557,
+                  1424
+                ],
+                [
+                  2021,
+                  1414
+                ],
+                [
+                  1890,
+                  122
+                ],
+                [
+                  746,
+                  188
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "cam_name": "CMTT - P105 106",
+          "url": "rtsp://icoolpm:icool111@icool129a.karaoke.com.vn:51554/Streaming/channels/1801",
+          "alert_rules": [
+            {
+              "rule_type": "CUSTOMER_NEEDS_ASSISTANCE",
+              "roi_coords": [
+                [
+                  538,
+                  30
+                ],
+                [
+                  616,
+                  906
+                ],
+                [
+                  1013,
+                  864
+                ],
+                [
+                  1248,
+                  1406
+                ],
+                [
+                  2026,
+                  1192
+                ],
+                [
+                  2000,
+                  90
+                ],
+                [
+                  536,
+                  22
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "cam_name": "CMTT - P201",
+          "url": "rtsp://icoolpm:icool111@icool129a.karaoke.com.vn:51554/Streaming/channels/1901",
+          "alert_rules": [
+            {
+              "rule_type": "CUSTOMER_NEEDS_ASSISTANCE",
+              "roi_coords": [
+                [
+                  866,
+                  88
+                ],
+                [
+                  690,
+                  1410
+                ],
+                [
+                  1992,
+                  1420
+                ],
+                [
+                  2069,
+                  70
+                ],
+                [
+                  853,
+                  76
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "cam_name": "CMTT - P301",
+          "url": "rtsp://icoolpm:icool111@icool129a.karaoke.com.vn:51554/Streaming/channels/2201",
+          "alert_rules": [
+            {
+              "rule_type": "CUSTOMER_NEEDS_ASSISTANCE",
+              "roi_coords": [
+                [
+                  778,
+                  176
+                ],
+                [
+                  560,
+                  1432
+                ],
+                [
+                  1861,
+                  1420
+                ],
+                [
+                  1805,
+                  134
+                ],
+                [
+                  762,
+                  150
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "branch_id": 9,
+      "branch_name": "Chi nhánh NS",
+      "cameras": [
+        {
+          "cam_name": "NS - Thu Ngan 2",
+          "url": "rtsp://icoolpm:icool111@cam-ns.icool.com.vn:51554/Streaming/channels/601",
+          "alert_rules": [
+            {
+              "rule_type": "COUNTER_MONITOR",
+              "roi_coords": [
+                [
+                  310,
+                  105
+                ],
+                [
+                  468,
+                  1051
+                ],
+                [
+                  1916,
+                  1029
+                ],
+                [
+                  1902,
+                  682
+                ],
+                [
+                  1376,
+                  69
+                ],
+                [
+                  306,
+                  69
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "cam_name": "NS - P105 106",
+          "url": "rtsp://icoolpm:icool111@cam-ns.icool.com.vn:51554/Streaming/channels/1001",
+          "alert_rules": [
+            {
+              "rule_type": "CUSTOMER_NEEDS_ASSISTANCE",
+              "roi_coords": [
+                [
+                  877,
+                  280
+                ],
+                [
+                  608,
+                  1412
+                ],
+                [
+                  1805,
+                  1408
+                ],
+                [
+                  1589,
+                  272
+                ],
+                [
+                  885,
+                  264
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "cam_name": "NS - P106 107",
+          "url": "rtsp://icoolpm:icool111@cam-ns.icool.com.vn:51554/Streaming/channels/1101",
+          "alert_rules": [
+            {
+              "rule_type": "CUSTOMER_NEEDS_ASSISTANCE",
+              "roi_coords": [
+                [
+                  781,
+                  68
+                ],
+                [
+                  202,
+                  1358
+                ],
+                [
+                  1589,
+                  1424
+                ],
+                [
+                  1490,
+                  64
+                ],
+                [
+                  778,
+                  54
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "cam_name": "NS - P206 207",
+          "url": "rtsp://icoolpm:icool111@cam-ns.icool.com.vn:51554/Streaming/channels/1401",
+          "alert_rules": [
+            {
+              "rule_type": "CUSTOMER_NEEDS_ASSISTANCE",
+              "roi_coords": [
+                [
+                  10,
+                  140
+                ],
+                [
+                  952,
+                  132
+                ],
+                [
+                  2517,
+                  944
+                ],
+                [
+                  2402,
+                  1426
+                ],
+                [
+                  29,
+                  1420
+                ],
+                [
+                  10,
+                  140
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "cam_name": "NS - P305",
+          "url": "rtsp://icoolpm:icool111@cam-ns.icool.com.vn:51554/Streaming/channels/1801",
+          "alert_rules": [
+            {
+              "rule_type": "CUSTOMER_NEEDS_ASSISTANCE",
+              "roi_coords": [
+                [
+                  885,
+                  162
+                ],
+                [
+                  352,
+                  1400
+                ],
+                [
+                  1685,
+                  1404
+                ],
+                [
+                  1437,
+                  184
+                ],
+                [
+                  909,
+                  162
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

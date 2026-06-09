@@ -2,7 +2,6 @@
 
 import os
 import json
-import requests
 import cv2
 import time
 import io
@@ -57,7 +56,7 @@ def get_drive_service():
             
     return build('drive', 'v3', credentials=creds)
 
-# --- CÁC HÀM CŨ (Load/Save Config, Telegram) GIỮ NGUYÊN ---
+# --- Load/Save config ---
 def load_config(filepath):
     if not os.path.exists(filepath): return None
     try:
@@ -70,17 +69,6 @@ def save_config(filepath, data):
             json.dump(data, f, indent=2, ensure_ascii=False)
         return True
     except: return False
-
-def send_to_telegram(bot_token, chat_id, message, image_data):
-    url = f"https://api.telegram.org/bot{bot_token}/sendPhoto"
-    try:
-        is_success, buffer = cv2.imencode(".jpg", image_data)
-        if not is_success: return
-        payload = {'chat_id': chat_id, 'caption': message, 'parse_mode': 'Markdown'}
-        files = {'photo': ('capture.jpg', buffer.tobytes(), 'image/jpeg')}
-        requests.post(url, data=payload, files=files, timeout=30)
-    except Exception as e:
-        print(f"⚠️ Telegram Error: {e}")
 
 # --- LOGIC MỚI: TẠO FOLDER CON & UPLOAD ---
 

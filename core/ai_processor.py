@@ -6,15 +6,43 @@ import time
 import numpy as np
 import queue
 import threading
-import datetime
-
 # --- THAY ĐỔI Ở ĐÂY: Thêm log_error_to_supabase vào import ---
-from .utils import send_to_telegram, log_error_to_supabase
+from .utils import log_error_to_supabase
 from .constants import (
     MODEL_PATH, MOTION_DETECTION_THRESHOLD, AI_COOLDOWN_SECONDS,
     CONFIDENCE_THRESHOLD, CONFIDENCE_THRESHOLD_ITEMS,
-    CLASS_CUSTOMER, CLASS_STAFF, CLASS_ICE_BUCKET, CLASS_MENU, CLASS_MICRO
+    CLASS_CUSTOMER, CLASS_STAFF, CLASS_ICE_BUCKET, CLASS_MENU, CLASS_MICRO,
+    RULE_ALERT_DEFAULTS,
 )
+
+NO_STAFF_RULE_TYPES = frozenset({"NO_STAFF_WITH_CUSTOMER", "NO_STAFF_WITH_CUSTOMER_ELEVATOR"})
+
+
+def _rule_chain_key(rule_type, rule_index):
+    """Key duy nhất mỗi ROI (nhiều ROI cùng rule_type trên một camera)."""
+    return f"{rule_type or 'UNKNOWN'}_{rule_index}"
+
+
+def _resolve_rule_alert(rule, rule_index):
+    """
+    Lấy error_name / threshold_seconds từ RULE_ALERT_DEFAULTS (hoặc JSON ghi đè).
+    COUNTER_MONITOR: luôn dùng message + giây do check_counter_monitor trả về khi báo lỗi.
+    """
+    rtype = rule.get("rule_type") or "UNKNOWN"
+    defaults = RULE_ALERT_DEFAULTS.get(rtype, {})
+    chain_key = _rule_chain_key(rtype, rule_index)
+
+    raw_name = rule.get("error_name")
+    if raw_name is not None and str(raw_name).strip().lower() in ("", "null", "none"):
+        raw_name = None
+    error_name = raw_name if raw_name else defaults.get("error_name") or chain_key
+
+    if "threshold_seconds" in rule and rule["threshold_seconds"] is not None:
+        threshold_seconds = rule["threshold_seconds"]
+    else:
+        threshold_seconds = defaults.get("threshold_seconds", 60)
+
+    return chain_key, error_name, threshold_seconds
 
 # ------------------- RULE ENGINE (Bộ xử lý luật) -------------------
 
@@ -71,6 +99,7 @@ def check_counter_monitor(detected_objects, params):
 
 RULE_HANDLERS = {
     "NO_STAFF_WITH_CUSTOMER": check_no_staff_with_customer,
+    "NO_STAFF_WITH_CUSTOMER_ELEVATOR": check_no_staff_with_customer,
     "CUSTOMER_NEEDS_ASSISTANCE": check_customer_needs_assistance,
     "COUNTER_MONITOR": check_counter_monitor,
 }
@@ -101,12 +130,18 @@ def ai_consumer(config, frame_q, display_q, running_event, is_headless):
     # Khởi tạo giá trị mặc định
     for cam_name, cam_data in camera_map.items():
         rules = cam_data.get('alert_rules', [])
-        last_alert_trigger_time[cam_name] = {rule.get('error_name', f'rule_{i}'): 0 for i, rule in enumerate(rules)}
-        alert_sent_flags[cam_name] = {rule.get('error_name', f'rule_{i}'): False for i, rule in enumerate(rules)}
-        last_alert_sub_type[cam_name] = {rule.get('error_name', f'rule_{i}'): None for i, rule in enumerate(rules)}
-        
-        last_staff_interaction_time[cam_name] = {rule.get('error_name', f'rule_{i}'): 0 for i, rule in enumerate(rules)}
-        customer_count_at_interaction[cam_name] = {rule.get('error_name', f'rule_{i}'): 0 for i, rule in enumerate(rules)}
+        last_alert_trigger_time[cam_name] = {}
+        alert_sent_flags[cam_name] = {}
+        last_alert_sub_type[cam_name] = {}
+        last_staff_interaction_time[cam_name] = {}
+        customer_count_at_interaction[cam_name] = {}
+        for i, rule in enumerate(rules):
+            rk, _, _ = _resolve_rule_alert(rule, i)
+            last_alert_trigger_time[cam_name][rk] = 0
+            alert_sent_flags[cam_name][rk] = False
+            last_alert_sub_type[cam_name][rk] = None
+            last_staff_interaction_time[cam_name][rk] = 0
+            customer_count_at_interaction[cam_name][rk] = 0
 
     background_subtractors = {name: cv2.createBackgroundSubtractorMOG2(history=500, varThreshold=50, detectShadows=False) for name in camera_map}
     ai_active_flags = {name: False for name in camera_map}
@@ -205,7 +240,7 @@ def ai_consumer(config, frame_q, display_q, running_event, is_headless):
                 if not roi_coords or len(roi_coords) < 3: continue
                 
                 roi_np = np.array(roi_coords, dtype=np.int32)
-                rule_name = rule.get('error_name', f'rule_{i}')
+                chain_key, resolved_error_name, resolved_threshold = _resolve_rule_alert(rule, i)
 
                 objects_in_this_roi_counts = {}
                 for detected_obj in all_detected_boxes:
@@ -219,8 +254,8 @@ def ai_consumer(config, frame_q, display_q, running_event, is_headless):
                 staff_count_in_roi = objects_in_this_roi_counts.get(CLASS_STAFF, 0)
                 
                 if customer_count_in_roi > 0 and staff_count_in_roi > 0:
-                    last_staff_interaction_time[cam_name][rule_name] = time.time()
-                    customer_count_at_interaction[cam_name][rule_name] = customer_count_in_roi
+                    last_staff_interaction_time[cam_name][chain_key] = time.time()
+                    customer_count_at_interaction[cam_name][chain_key] = customer_count_in_roi
 
                 total_people_count += sum(objects_in_this_roi_counts.values())
 
@@ -232,9 +267,9 @@ def ai_consumer(config, frame_q, display_q, running_event, is_headless):
                 is_alert_condition, dynamic_threshold, alert_detail_msg = handler(objects_in_this_roi_counts, params)
                 
                 # Logic Smart Cooldown
-                time_since_last_interaction = time.time() - last_staff_interaction_time[cam_name][rule_name]
-                if rule.get('rule_type') == "NO_STAFF_WITH_CUSTOMER" and time_since_last_interaction < STAFF_LEAVING_GRACE_PERIOD:
-                    last_customer_count = customer_count_at_interaction[cam_name][rule_name]
+                time_since_last_interaction = time.time() - last_staff_interaction_time[cam_name][chain_key]
+                if rule.get('rule_type') in NO_STAFF_RULE_TYPES and time_since_last_interaction < STAFF_LEAVING_GRACE_PERIOD:
+                    last_customer_count = customer_count_at_interaction[cam_name][chain_key]
                     if customer_count_in_roi <= last_customer_count:
                         is_alert_condition = False
                         time_left = int(STAFF_LEAVING_GRACE_PERIOD - time_since_last_interaction)
@@ -244,49 +279,36 @@ def ai_consumer(config, frame_q, display_q, running_event, is_headless):
                 # === XỬ LÝ GỬI CẢNH BÁO ===
                 if is_alert_condition:
                     current_sub_type = alert_detail_msg
-                    prev_sub_type = last_alert_sub_type[cam_name][rule_name]
+                    prev_sub_type = last_alert_sub_type[cam_name][chain_key]
 
                     if prev_sub_type != current_sub_type:
-                        last_alert_trigger_time[cam_name][rule_name] = time.time()
-                        last_alert_sub_type[cam_name][rule_name] = current_sub_type
-                        alert_sent_flags[cam_name][rule_name] = False 
+                        last_alert_trigger_time[cam_name][chain_key] = time.time()
+                        last_alert_sub_type[cam_name][chain_key] = current_sub_type
+                        alert_sent_flags[cam_name][chain_key] = False 
                     
-                    elif last_alert_trigger_time[cam_name][rule_name] == 0:
-                        last_alert_trigger_time[cam_name][rule_name] = time.time()
-                        last_alert_sub_type[cam_name][rule_name] = current_sub_type
+                    elif last_alert_trigger_time[cam_name][chain_key] == 0:
+                        last_alert_trigger_time[cam_name][chain_key] = time.time()
+                        last_alert_sub_type[cam_name][chain_key] = current_sub_type
 
                 else:
-                    last_alert_trigger_time[cam_name][rule_name] = 0
-                    last_alert_sub_type[cam_name][rule_name] = None
-                    alert_sent_flags[cam_name][rule_name] = False
+                    last_alert_trigger_time[cam_name][chain_key] = 0
+                    last_alert_sub_type[cam_name][chain_key] = None
+                    alert_sent_flags[cam_name][chain_key] = False
                 
-                if is_alert_condition and last_alert_trigger_time[cam_name][rule_name] > 0:
-                    time_in_alert_state = time.time() - last_alert_trigger_time[cam_name][rule_name]
+                if is_alert_condition and last_alert_trigger_time[cam_name][chain_key] > 0:
+                    time_in_alert_state = time.time() - last_alert_trigger_time[cam_name][chain_key]
                     
-                    threshold = dynamic_threshold if dynamic_threshold is not None else rule.get('threshold_seconds', 60)
+                    threshold = dynamic_threshold if dynamic_threshold is not None else resolved_threshold
                     
-                    if time_in_alert_state >= threshold and not alert_sent_flags[cam_name][rule_name]:
-                        bot_token = branch_info.get('telegram_bot_token')
-                        chat_id = branch_info.get('telegram_chat_id')
-                        now = datetime.datetime.now()
-                                                
-                        # 1. Chuẩn bị nội dung
+                    if time_in_alert_state >= threshold and not alert_sent_flags[cam_name][chain_key]:
                         if alert_detail_msg:
                             warning_title = alert_detail_msg.upper()
                         else:
-                            warning_title = (rule_name if rule_name else "LOI_CHUA_DAT_TEN").upper()
+                            warning_title = (resolved_error_name if resolved_error_name else "LOI_CHUA_DAT_TEN").upper()
 
                         content_details = f"Phát hiện {objects_in_this_roi_counts.get(CLASS_CUSTOMER, 0)} khách, {objects_in_this_roi_counts.get(CLASS_STAFF, 0)} nhân viên."
-                        
-                        log_msg = (f"**⚠️ CẢNH BÁO: {warning_title}**\n"
-                                   f"- **Camera:** `{cam_name}`\n"
-                                   f"- **Nội dung:** {content_details}\n"
-                                   f"- **Thời gian:** `{now.strftime('%Y-%m-%d %H:%M:%S')}`")
-                        
-                        # 2. Gửi Telegram (Luồng riêng)
-                        threading.Thread(target=send_to_telegram, args=(bot_token, chat_id, log_msg, annotated_frame)).start()
 
-                        # 3. Gửi Log lên Supabase + Google Drive (Luồng riêng)
+                        # Gửi log lên Supabase + Google Drive (luồng riêng)
                         current_branch_id = branch_info.get('branch_id', 'unknown')
                         current_branch_name = branch_info.get('branch_name', 'Unknown Branch') # <-- MỚI: Lấy tên chi nhánh
                         
@@ -305,9 +327,9 @@ def ai_consumer(config, frame_q, display_q, running_event, is_headless):
                         ).start()
                         # -------------------------------------------------------------------------
 
-                        alert_sent_flags[cam_name][rule_name] = True
+                        alert_sent_flags[cam_name][chain_key] = True
                     
-                    if alert_sent_flags[cam_name][rule_name]:
+                    if alert_sent_flags[cam_name][chain_key]:
                         overall_status_text = "DA GUI CANH BAO"
                         status_color = (0, 0, 255)
                     else:

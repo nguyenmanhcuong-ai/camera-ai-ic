@@ -1,7 +1,7 @@
 # core/constants.py
 
 # --- Tên file cấu hình ---
-APP_CONFIG_FILE = 'config.json'
+APP_CONFIG_FILE = 'config_svh.json'
 
 # --- Cấu hình hiển thị ---
 DISPLAY_WIDTH = 400
@@ -10,7 +10,7 @@ FOCUSED_DISPLAY_WIDTH = 960
 FOCUSED_DISPLAY_HEIGHT = 720
 
 # --- Cấu hình chung ---
-MODEL_PATH = "best.pt" # Hoặc .onnx nếu bạn đang dùng
+MODEL_PATH = "best_icool_2805.pt" # Hoặc .onnx nếu bạn đang dùng
 
 # --- Cấu hình tối ưu hóa ---
 MOTION_DETECTION_THRESHOLD = 500
@@ -48,3 +48,20 @@ CLASS_STAFF = 'employee'
 CLASS_ICE_BUCKET = 'ice bucket'
 CLASS_MENU = 'menu'
 CLASS_MICRO = 'micro'
+
+# --- Mặc định cảnh báo theo rule_type (sửa một chỗ; JSON chỉ cần rule_type + roi_coords) ---
+# COUNTER_MONITOR: text + giây chỉ định trong check_counter_monitor (không khai báo thêm ở đây).
+RULE_ALERT_DEFAULTS = {
+    "NO_STAFF_WITH_CUSTOMER": {
+        "error_name": "Không có nhân viên tiếp đón khách/tiễn khách",
+        "threshold_seconds": 5,
+    },
+    "NO_STAFF_WITH_CUSTOMER_ELEVATOR": {
+        "error_name": "Không có nhân viên đón/tiễn khách ở thang máy",
+        "threshold_seconds": 5,
+    },
+    "CUSTOMER_NEEDS_ASSISTANCE": {
+        "error_name": "Không có nhân viên hỗ trợ khách",
+        "threshold_seconds": 0.01,
+    },
+}
