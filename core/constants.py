@@ -10,7 +10,7 @@ FOCUSED_DISPLAY_WIDTH = 960
 FOCUSED_DISPLAY_HEIGHT = 720
 
 # --- Cấu hình chung ---
-MODEL_PATH = "best_icool_2805.pt" # Hoặc .onnx nếu bạn đang dùng
+MODEL_PATH = "best_icool_1106.pt" # Hoặc .onnx nếu bạn đang dùng
 
 # --- Cấu hình tối ưu hóa ---
 MOTION_DETECTION_THRESHOLD = 500
